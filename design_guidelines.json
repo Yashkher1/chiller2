@@ -1,0 +1,127 @@
+{
+  "identity": {
+    "name": "E1",
+    "archetype": "The Precision Engineer",
+    "mission": "Create a hyper-functional, aesthetically sterile but beautiful industrial dashboard. No fluff, just data clarity.",
+    "principles": [
+      "Data Density over Decoration",
+      "Contrast is King (for readability)",
+      "The Grid is Sacred",
+      "Motion is for Meaning (alerts/updates only)"
+    ]
+  },
+  "theme": {
+    "mode": "light",
+    "strategy": "Industrial Clean",
+    "colors": {
+      "background": "#F8F9FA",
+      "surface": "#FFFFFF",
+      "foreground": "#0F172A",
+      "primary": "#0F172A",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#F1F5F9",
+      "secondary_foreground": "#0F172A",
+      "accent": "#0284C7",
+      "accent_foreground": "#FFFFFF",
+      "border": "#E2E8F0",
+      "input": "#E2E8F0",
+      "ring": "#0284C7",
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "danger": "#EF4444",
+      "chart_1": "#0284C7",
+      "chart_2": "#0EA5E9",
+      "chart_3": "#38BDF8",
+      "chart_4": "#7DD3FC",
+      "chart_5": "#BAE6FD"
+    },
+    "typography": {
+      "headings": {
+        "family": "Manrope, sans-serif",
+        "weights": ["600", "700", "800"],
+        "usage": "All section titles, card headers, and KPI labels."
+      },
+      "body": {
+        "family": "Inter, sans-serif",
+        "weights": ["400", "500"],
+        "usage": "General UI text, labels, descriptions."
+      },
+      "data": {
+        "family": "JetBrains Mono, monospace",
+        "weights": ["500"],
+        "usage": "ALL numerical data, table values, and chart tooltips. CRITICAL for industrial precision."
+      }
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-8",
+      "grid_gap": "gap-6",
+      "card_padding": "p-6"
+    },
+    "radius": "0.5rem"
+  },
+  "layout_strategy": {
+    "dashboard": {
+      "type": "Bento Grid Mode B (High Density)",
+      "grid_cols": "grid-cols-1 md:grid-cols-4 lg:grid-cols-12",
+      "gap": "gap-4 md:gap-6",
+      "rules": [
+        "KPI Cards: col-span-1 md:col-span-2 lg:col-span-3",
+        "Main Chart: col-span-full lg:col-span-8 row-span-2",
+        "Side Panel/Feed: col-span-full lg:col-span-4 row-span-2"
+      ]
+    },
+    "navigation": {
+      "type": "Sidebar (Left)",
+      "style": "Fixed, collapsible, dark slate (#0F172A) or high-contrast white with heavy border."
+    }
+  },
+  "components": {
+    "cards": {
+      "style": "Flat white surface, 1px solid border (slate-200), subtle shadow-sm. No heavy drop shadows.",
+      "header": "Border-bottom (slate-100), padding-bottom-4, flex-row alignment."
+    },
+    "buttons": {
+      "primary": "bg-slate-900 text-white hover:bg-slate-800 rounded-md shadow-sm font-medium",
+      "secondary": "bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 rounded-md",
+      "ghost": "hover:bg-slate-100 text-slate-600 hover:text-slate-900"
+    },
+    "inputs": {
+      "style": "bg-white border-slate-200 focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 rounded-md h-10"
+    },
+    "visualizations": {
+      "charts": "Recharts library. Use minimal grid lines. Tooltips must use JetBrains Mono.",
+      "sankey": "Use 'd3-sankey' or 'nivo' for the Energy Flow diagram. Must be interactive.",
+      "gauges": "Use 'react-gauge-component' or custom SVG. Style: Arc, clean lines, no retro bezels."
+    }
+  },
+  "assets": {
+    "images": [
+      {
+        "category": "Cooling Tower",
+        "url": "https://images.unsplash.com/photo-1708449287110-2f2418fb5a62?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "usage": "Header background for Cooling Tower section (with overlay) or empty state."
+      },
+      {
+        "category": "Pump",
+        "url": "https://images.unsplash.com/photo-1720670996646-2f5d69a10ee7?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "usage": "Pump section visual or card background."
+      },
+      {
+        "category": "Chiller/Industrial",
+        "url": "https://images.unsplash.com/photo-1744670131742-6e62bbb359b4?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "usage": "Login page background (add heavy white/slate overlay for text readability)."
+      }
+    ],
+    "icons": "Lucide React (default). Use thin strokes (1.5px) for elegance."
+  },
+  "universal_guidelines": [
+    "DO NOT use gradients for backgrounds. Solid colors only.",
+    "DO NOT use 'Inter' for headings. Use 'Manrope'.",
+    "ALL numbers must use 'JetBrains Mono'.",
+    "Use 'sonner' for all toast notifications.",
+    "Ensure all interactive elements have 'data-testid'.",
+    "Charts must be accessible (use patterns or high contrast colors).",
+    "Forms must use 'react-hook-form' + 'zod' for validation."
+  ],
+  "instructions_to_main_agent": "You are building a precision tool, not a toy. Focus on the 'Data Upload' -> 'Visualization' pipeline. The Excel upload feature is the core utility. Ensure the Sankey diagram is prominent on the dashboard. Use the 'Bento Grid' layout for the main dashboard to show KPIs, Sankey, and Gauges simultaneously."
+}
